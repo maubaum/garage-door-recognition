@@ -37,7 +37,7 @@ The RTSP connection stays open and frames are read continuously between checks.
 
 ## Crop and reference photos
 
-Set `CROP_REFERENCE_SIZE` and `CROP_BOUNDS` near the top of [cam.py](cam.py). The current blue rectangle is `(181, 238, 282, 372)` in a `1280 × 720` reference frame. Coordinates are `(left, top, right, bottom)` from the top-left corner, with the right and bottom edges excluded. That gives a `101 × 134` crop at the reference resolution. The script scales the coordinates for other frame sizes. Keep the camera angle and framing consistent, and include the latch or gap that visibly changes as the door opens.
+Set `CROP_REFERENCE_SIZE` and `CROP_BOUNDS` near the top of [cam.py](cam.py). The crop bounds are `(181, 238, 282, 372)` in a `1280 × 720` reference frame. Coordinates are `(left, top, right, bottom)` from the top-left corner, with the right and bottom edges excluded. That gives a `101 × 134` crop at the reference resolution. The script scales the coordinates for other frame sizes. Keep the camera angle and framing consistent, and include the latch or gap that visibly changes as the door opens.
 
 Put at least one clearly open and one fully closed reference photo in `enroll/`. Use names such as `open_01.jpg` and `close_01.jpg` (or `closed_01.jpg`). The script accepts JPG, JPEG, and PNG. Use full frames from the same camera or crops that match the configured crop's aspect ratio. If you move the camera or change the crop, replace any pre-cropped references to match. Add references for the lighting conditions you expect the camera to see.
 
