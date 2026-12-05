@@ -1,0 +1,5 @@
+.env
+**/*.jpg
+**/*.jpeg
+models/*.onnx
+/img_temp/
