@@ -35,6 +35,22 @@ MQTT_PASSWORD=broker_password
 
 The RTSP connection stays open and frames are read continuously between checks.
 
+### Example console output
+
+```text
+> python cam.py
+[ENROLL] open=8, closed=8
+RTSP stream opened.
+[MQTT] Connected. Topic: cam-tapo/door/state
+[CHECK] closed (open=0.142, closed=0.914)
+[CHECK] closed (open=0.141, closed=0.916)
+[CHECK] closed (open=0.142, closed=0.913)
+[DOOR] Confirmed: closed
+[CHECK] closed (open=0.144, closed=0.914)
+[CHECK] closed (open=0.141, closed=0.915)
+[CHECK] closed (open=0.143, closed=0.916)
+```
+
 ## Crop and reference photos
 
 Set `CROP_REFERENCE_SIZE` and `CROP_BOUNDS` near the top of [cam.py](cam.py). The crop bounds are `(181, 238, 282, 372)` in a `1280 × 720` reference frame. Coordinates are `(left, top, right, bottom)` from the top-left corner, with the right and bottom edges excluded. That gives a `101 × 134` crop at the reference resolution. The script scales the coordinates for other frame sizes. Keep the camera angle and framing consistent, and include the latch or gap that visibly changes as the door opens.
