@@ -39,14 +39,14 @@ def open_rtsp(url: str):
 def start_mqtt():
     host = os.getenv("MQTT_HOST", "").strip()
     if not host:
-        print("[MQTT] Defina MQTT_HOST no arquivo .env para publicar.", flush=True)
+        print("[MQTT] Set MQTT_HOST in .env to enable publishing.", flush=True)
         return None
 
     def on_connect(client, userdata, flags, reason_code, properties):
         if reason_code.is_failure:
-            print(f"[MQTT] Falha na conexão: {reason_code}", flush=True)
+            print(f"[MQTT] Connection failed: {reason_code}", flush=True)
         else:
-            print(f"[MQTT] Conectado. Tópico: {MQTT_TOPIC}", flush=True)
+            print(f"[MQTT] Connected. Topic: {MQTT_TOPIC}", flush=True)
 
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
     client.username_pw_set(os.getenv("MQTT_USER"), os.getenv("MQTT_PASSWORD"))
@@ -87,7 +87,7 @@ def load_templates(enroll_dir):
 
         image = cv2.imread(os.path.join(enroll_dir, filename))
         if image is None:
-            print(f"[ENROLL] Falha ao ler {filename}")
+            print(f"[ENROLL] Could not read {filename}")
             continue
 
         height, width = image.shape[:2]
@@ -97,15 +97,15 @@ def load_templates(enroll_dir):
 
         template = prepare_template(image) if image.size else None
         if template is None:
-            print(f"[ENROLL] Imagem sem contraste suficiente: {filename}")
+            print(f"[ENROLL] Image has insufficient contrast: {filename}")
             continue
 
         templates[state].append(template)
 
     if not all(templates.values()):
         raise RuntimeError(
-            f"Coloque em '{enroll_dir}' pelo menos uma foto válida de cada estado "
-            "(open_*.jpg e close_*.jpg ou closed_*.jpg)."
+            f"Add at least one valid photo for each state to '{enroll_dir}' "
+            "(open_*.jpg and either close_*.jpg or closed_*.jpg)."
         )
 
     print(f"[ENROLL] open={len(templates['open'])}, closed={len(templates['closed'])}")
@@ -132,7 +132,7 @@ def classify_door(crop, templates):
 
 def main(save_images=False):
     if not RTSP_URL:
-        raise RuntimeError("Defina RTSP_URL no arquivo .env.")
+        raise RuntimeError("Set RTSP_URL in .env.")
 
     templates = load_templates(ENROLL_DIR)
     if save_images:
@@ -142,8 +142,8 @@ def main(save_images=False):
     mqtt_client = None
     try:
         if not cap.isOpened():
-            raise RuntimeError("Não abriu RTSP. Verifique URL/credenciais/IP.")
-        print("RTSP aberto com sucesso!")
+            raise RuntimeError("Could not open the RTSP stream. Check the URL, credentials, and IP address.")
+        print("RTSP stream opened.")
         mqtt_client = start_mqtt()
 
         next_detection_at = time.monotonic()
@@ -153,7 +153,7 @@ def main(save_images=False):
         while True:
             ok, frame = cap.read()
             if not ok or frame is None or frame.size == 0:
-                print("[STREAM] Falha no frame. Reconectando...")
+                print("[STREAM] Could not read a frame. Reconnecting...")
                 cap.release()
                 time.sleep(2)
                 cap = open_rtsp(RTSP_URL)
@@ -186,7 +186,7 @@ def main(save_images=False):
 
             if consecutive >= CONFIRM_READINGS and state != reported_state:
                 reported_state = state
-                print(f"[DOOR] Confirmado: {state}", flush=True)
+                print(f"[DOOR] Confirmed: {state}", flush=True)
 
             if not save_images:
                 continue
@@ -196,7 +196,7 @@ def main(save_images=False):
             if crop.size and cv2.imwrite(path, crop, [cv2.IMWRITE_JPEG_QUALITY, 90]):
                 print(f"[SAVE] {path}")
             else:
-                print(f"[SAVE] Falha ao salvar {path}")
+                print(f"[SAVE] Could not save {path}")
     finally:
         cap.release()
         if mqtt_client is not None:

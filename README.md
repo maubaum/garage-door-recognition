@@ -50,7 +50,7 @@ The script converts the crop and references to grayscale and compares them at th
 | `DETECT_EVERY_N_SECONDS` | `3.0` | Time between checks. |
 | `MIN_MATCH_SCORE` | `0.75` | Minimum score of the winning state. |
 | `MIN_SCORE_MARGIN` | `0.15` | Minimum gap between the winning and runner-up scores. |
-| `CONFIRM_READINGS` | `3` | Consecutive identical results required to log `[DOOR] Confirmado` for a new state. MQTT publishes every check immediately. |
+| `CONFIRM_READINGS` | `3` | Consecutive identical results required to log `[DOOR] Confirmed` for a new state. MQTT publishes every check immediately. |
 
 Both score thresholds must pass. If either fails, the result is `unknown`. For example, an open score of `0.83` and a closed score of `0.74` give a gap of `0.09`, so the result is `unknown`. Test threshold changes on separate captures of both states before relying on them. If known states often come back as `unknown`, start by adding reference photos from the conditions where the scores drop.
 
