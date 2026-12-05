@@ -1,5 +1,16 @@
 .env
 **/*.jpg
 **/*.jpeg
-models/*.onnx
+/models/
 /img_temp/
+
+/enroll/*
+!/enroll/.gitkeep
+
+/output/*
+!/output/matches/
+!/output/unknown/
+/output/matches/*
+/output/unknown/*
+!/output/matches/.gitkeep
+!/output/unknown/.gitkeep
